@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>裏OLIVE ― ほんとのねらい｜岡山を、ひとつの拡張生態系にする</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="OLIVEのほんとのねらい。多種多様な学生が27市町村に関係を張りめぐらせ、岡山全体をイノベーションが起こりつづける拡張生態系にする。">
+<meta name="description" content="OLIVEのほんとのねらい。多種多様な学生が27市町村に関係を張りめぐらせ、岡山全体をイノベーションとWell-beingが実りつづける拡張生態系にする。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -110,6 +110,26 @@ body.ura footer{ background:#02070c !important; }
 .kpi{ background:rgba(255,255,255,.03); border:1px solid var(--u-line); border-radius:12px; padding:10px 12px; }
 .kpi b{ display:block; font-size:1.55rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.2; }
 .kpi small{ font-size:.72rem; color:var(--u-dim); }
+.kpi.wbk{ grid-column:1 / -1; background:linear-gradient(120deg,rgba(255,143,177,.10),rgba(201,166,255,.06)); border-color:rgba(255,143,177,.35); }
+.kpi.wbk b{ color:#ff8fb1; text-shadow:0 0 16px rgba(255,143,177,.45); }
+.wb3{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+.wb3 span{ font-size:.7rem; color:var(--u-soft); line-height:1.4; }
+.wb3 span b{ display:block; font-size:1.02rem; font-weight:800; font-variant-numeric:tabular-nums; }
+.feed li .wbtag{ font-size:.66rem; color:#2a0b14; border-radius:4px; padding:0 6px; margin-left:4px; font-weight:700; }
+.ideas.wb li::before{ content:"❀"; color:#ff8fb1; }
+.ideas.wb li b{ color:#ffc1d3; font-weight:700; }
+.fruits{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:34px; }
+.fruit{ border:1px solid var(--u-line); border-radius:20px; padding:24px 22px; background:var(--u-panel); position:relative; overflow:hidden; }
+.fruit::after{ content:""; position:absolute; right:-40px; top:-40px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle,var(--fc) 0%,transparent 70%); opacity:.35; }
+.fruit .en{ font-size:.72rem; letter-spacing:.2em; color:var(--fc); font-weight:700; }
+.fruit h3{ font-family:var(--serif); font-size:1.3rem; margin:8px 0 10px; line-height:1.5; }
+.fruit p{ margin:0; color:var(--u-soft); font-size:.9rem; line-height:1.9; }
+.twin{ display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; margin-top:34px; padding:24px; border:1px dashed var(--u-line2); border-radius:20px; }
+.twin .t{ text-align:center; }
+.twin .t b{ display:block; font-family:var(--serif); font-size:1.4rem; }
+.twin .t small{ color:var(--u-soft); font-size:.82rem; line-height:1.8; display:block; margin-top:6px; }
+.twin .x{ font-size:1.6rem; color:var(--u-dim); }
+@media (max-width:860px){ .fruits{ grid-template-columns:1fr; } .twin{ grid-template-columns:1fr; } }
 .kpi.hot b{ color:var(--u-gold); text-shadow:0 0 16px rgba(230,194,90,.5); }
 .spark{ width:100%; height:70px; display:block; margin-top:6px; }
 .spark-legend{ display:flex; gap:14px; font-size:.72rem; color:var(--u-dim); margin-top:4px; }
@@ -238,10 +258,11 @@ body.ura footer{ background:#02070c !important; }
     <nav class="links" id="navLinks">
       <a href="#omote">表と裏</a>
       <a href="#eco">拡張生態系</a>
+      <a href="#fruits">二つの実り</a>
       <a href="#sim">シミュレーター</a>
       <a href="#sat">27のサテライト</a>
       <a href="#rules">共生のルール</a>
-      <a href="#top">ページの先頭へ</a>
+      <a href="#main">ページの先頭へ</a>
     </nav>
     <button class="nav-toggle-btn" id="navToggleBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -257,7 +278,8 @@ body.ura footer{ background:#02070c !important; }
     <div class="ura-wrap">
       <span class="ura-stamp"><i></i>URA-OLIVE ／ 内部検討用・非公開</span>
       <h1><small>OLIVEの、ほんとのねらい。</small>岡山を、ひとつの<br><em>拡張生態系</em>にする。</h1>
-      <p class="sub">表向きは「学ぶ・働く・暮らすの魅力を高める」。<br>でも、ほんとうにやりたいのは、<b>多種多様な学生を27市町村に放ち、関係を張りめぐらせ、イノベーションが勝手に起こりつづける岡山</b>をつくること。人が手を入れるほど豊かになる自然のように、学生が関わるほど豊かになる地域へ。</p>
+      <p class="sub" style="margin-bottom:14px;font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.35rem);color:#ffd6e2;letter-spacing:.04em">だれかの役に立ち、どこかで必要とされ、<br>いくつもの人生を生きられる時代へ。</p>
+      <p class="sub">表向きは「学ぶ・働く・暮らすの魅力を高める」。<br>でも、ほんとうにやりたいのは、<b>多種多様な学生を27市町村に放ち、関係を張りめぐらせ、イノベーションと Well-being が勝手に実りつづける岡山</b>をつくること。人が手を入れるほど豊かになる自然のように、学生が関わるほど豊かになる地域へ。</p>
       <div class="ura-btns">
         <a class="u-btn primary" href="#sim">ネットワークが育つ様子を見る ↓</a>
         <a class="u-btn" href="#sat">27のサテライトキャンパス構想</a>
@@ -270,7 +292,7 @@ body.ura footer{ background:#02070c !important; }
     <div class="ura-wrap">
       <p class="ura-eyebrow">Omote / Ura</p>
       <h2>表のことばと、裏のねらい。</h2>
-      <p class="lead">表のサイトに書いてあることは、すべて本当です。ただ、それは「入口」の説明。裏から見ると、OLIVEは<b class="ura-glow">学生という多様な種を地域に植え、関係の密度でイノベーションを自己増殖させる装置</b>です。</p>
+      <p class="lead">表のサイトに書いてあることは、すべて本当です。ただ、それは「入口」の説明。裏から見ると、OLIVEは<b class="ura-glow">学生という多様な種を地域に植え、関係の密度でイノベーションとWell-beingを自己増殖させる装置</b>です。</p>
       <div class="omote-ura">
         <div class="ou-card omote">
           <span class="tag">表 ― 公式サイトのことば</span>
@@ -286,12 +308,13 @@ body.ura footer{ background:#02070c !important; }
         <div class="ou-flip" aria-hidden="true">⇄</div>
         <div class="ou-card ura-side">
           <span class="tag">裏 ― ほんとのねらい</span>
-          <h3>岡山全体を、イノベーションが<br>起こりまくる生態系にする。</h3>
+          <h3>岡山全体を、イノベーションと<br>Well-beingが実りつづける生態系にする。</h3>
           <ul>
             <li>学生を<b>「種（しゅ）」</b>として、看護も工学も芸術も留学生も、混ぜて地域に放つ</li>
             <li>27市町村すべてを<b>サテライト＝生息地</b>にし、大学のないまちにも学生が住む</li>
             <li>学生どうし・地域どうしの<b>関係の網</b>を、人が手を入れて意図的に濃くする</li>
             <li>異なる種が出会う場所で<b>イノベーションが連鎖</b>し、それがまた人を呼ぶ</li>
+            <li>その場で学生も地域の人も、<b>役に立ち、必要とされ、新しい自分に出会う</b>（Well-being）</li>
             <li>「選ばれる岡山」ではなく、<b>やめられない岡山</b>（関係が抜けられないほど面白い）</li>
           </ul>
         </div>
@@ -339,12 +362,32 @@ body.ura footer{ background:#02070c !important; }
               <tr><td>受粉・種子散布</td><td>移動する種が、離れた場所をつなぐ</td><td>サテライトを渡り歩く学生が、地域どうしをつなぐ</td></tr>
               <tr><td>攪乱（かくらん）</td><td>小さな変化が多様性を生む</td><td>新しいプロジェクト、失敗、よそ者の視点</td></tr>
               <tr><td>遷移</td><td>生態系が時間とともに豊かになる</td><td>関係が積み重なり、地域の産業や暮らしが変わる</td></tr>
-              <tr><td>生産性</td><td>生態系がうみだす実り</td><td><b class="ura-gold">イノベーション</b>（新しい事業・仕組み・研究・作品）</td></tr>
+              <tr><td>生産性</td><td>生態系がうみだす実り</td><td><b class="ura-gold">イノベーション</b>（新しい事業・仕組み・研究・作品）と、<b style="color:#ff8fb1">Well-being</b>（役に立つ歓び・必要とされる誇り・いくつもの人生）</td></tr>
               <tr><td>人の手入れ</td><td>拡張生態系の要</td><td><b class="ura-glow">OLIVE</b>（混ぜる・つなぐ・攪乱を入れつづける）</td></tr>
             </tbody>
           </table>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== 二つの実り ===== -->
+  <section class="ura-sec" id="fruits">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">Two Fruits</p>
+      <h2>実るのは、イノベーションだけじゃない。</h2>
+      <p class="lead">生態系がうみだす実りは二つあります。ひとつは社会を前に進める<b class="ura-gold">イノベーション</b>。もうひとつは、そこに関わった一人ひとりの<b style="color:#ff8fb1">Well-being</b>。「何をつくったか」と同じくらい、「誰がどんなふうに生きられたか」を数えたい。</p>
+      <div class="fruits">
+        <div class="fruit" style="--fc:#ffb86b"><span class="en">CONTRIBUTION</span><h3>役に立つ歓び</h3><p>自分の学びが、目の前のだれかの暮らしを少し良くする。教室では得られない、手ごたえのある「ありがとう」。</p></div>
+        <div class="fruit" style="--fc:#ff8fb1"><span class="en">BELONGING</span><h3>必要とされる誇り</h3><p>「来年も来てね」「あなたがいないと困る」。名前で呼ばれる場所が、県内のあちこちにできていく。</p></div>
+        <div class="fruit" style="--fc:#c9a6ff"><span class="en">MANY LIVES</span><h3>いくつもの人生を生きる自由</h3><p>山の上で、島で、工場の町で。ひとつの人生では出会えない仲間・仕事・暮らしを、何度でも体験できる。</p></div>
+      </div>
+      <div class="twin">
+        <div class="t"><b class="ura-gold">イノベーション</b><small>社会が、前に進む</small></div>
+        <div class="x">⇄</div>
+        <div class="t"><b style="color:#ff8fb1">Well-being</b><small>人が、満たされる</small></div>
+      </div>
+      <p class="sim-note" style="text-align:center">満たされた人が、また新しいことを始める。新しいことが、また誰かを満たす。二つの実りは、互いの肥料になります。</p>
     </div>
   </section>
 
@@ -355,7 +398,7 @@ body.ura footer{ background:#02070c !important; }
         <div>
           <p class="ura-eyebrow">Ecosystem Simulator 2027 → 2047</p>
           <h2>ネットワークが、拡張していく。</h2>
-          <p class="lead">光の粒ひとつが学生ひとり。色が「種」です。サテライトが開くたびに学生が流れこみ、関係の線が太くなり、<b class="ura-gold">異なる種が出会った場所で、イノベーションが弾けます</b>。そのイノベーションがまた次の学生を呼ぶ ― 正のループを見てください。</p>
+          <p class="lead">光の粒ひとつが学生ひとり。色が「種」です。サテライトが開くたびに学生が流れこみ、関係の線が太くなり、<b class="ura-gold">異なる種が出会った場所で、イノベーションが弾けます</b>。そして滞在のたびに、<b style="color:#ff8fb1">桃色の光＝Well-being</b>が立ちのぼる ― 役に立ち、必要とされ、新しい自分に出会った瞬間です。二つの実りがまた次の学生を呼ぶ、正のループを見てください。</p>
         </div>
       </div>
 
@@ -397,9 +440,11 @@ body.ura footer{ background:#02070c !important; }
               <div class="kpi"><b id="kEdges">0</b><small>地域どうしの関係の線</small></div>
               <div class="kpi"><b id="kDiv">0.00</b><small>種の多様度（平均）</small></div>
               <div class="kpi hot"><b id="kInno">0</b><small>イノベーション累計</small></div>
+              <div class="kpi wbk"><b id="kWb">0</b><small>Well-being 累計（実った瞬間の数）</small>
+                <div class="wb3"><span><b id="kWc" style="color:#ffb86b">0</b>役に立つ歓び</span><span><b id="kWn" style="color:#ff8fb1">0</b>必要とされる誇り</span><span><b id="kWe" style="color:#c9a6ff">0</b>いくつもの人生</span></div></div>
             </div>
             <svg class="spark" id="spark" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <div class="spark-legend"><span><i style="background:#e6c25a"></i>いまの実行</span><span><i style="background:#6c8aa3"></i>直前の別モード</span></div>
+            <div class="spark-legend"><span><i style="background:#e6c25a"></i>イノベーション</span><span><i style="background:#ff8fb1"></i>Well-being</span><span><i style="background:#6c8aa3"></i>点線＝直前の別モード</span></div>
           </div>
 
           <div class="panel">
@@ -408,12 +453,12 @@ body.ura footer{ background:#02070c !important; }
           </div>
 
           <div class="panel" style="flex:1">
-            <h4>いま起きたイノベーション</h4>
+            <h4>いま実ったこと（イノベーション／Well-being）</h4>
             <ul class="feed" id="feed"><li>シミュレーションが始まると、ここに流れます。</li></ul>
           </div>
         </div>
       </div>
-      <p class="sim-note">※ これは考え方を見せるための模型（エージェントモデル）です。学生の数・発生確率・イノベーションの内容はすべて架空で、予測ではありません。「異なる種が同じ場所に居合わせるほど新しいことが起きやすい」「サテライトが分散しているほど出会いの組み合わせが増える」という仮説だけを動きにしています。</p>
+      <p class="sim-note">※ これは考え方を見せるための模型（エージェントモデル）です。学生の数・発生確率・イノベーションの内容はすべて架空で、予測ではありません。「異なる種が同じ場所に居合わせるほど新しいことが起きやすい」「サテライトが分散しているほど出会いの組み合わせが増える」「共に暮らす場所ほど、役に立ち必要とされる経験が生まれやすい」という仮説だけを動きにしています。</p>
     </div>
   </section>
 
@@ -470,11 +515,11 @@ body.ura footer{ background:#02070c !important; }
   <section class="ura-close">
     <div class="ura-wrap">
       <p class="ura-eyebrow">Ura-OLIVE</p>
-      <h2>表では「選ばれる岡山」。<br>裏では「<span class="ura-glow">抜けられない岡山</span>」。</h2>
-      <p>関係が網の目のように張りめぐらされ、どこにいても誰かとつながっていて、次に何が起きるか分からない。そんな地域は、出ていっても、また戻ってきたくなる。</p>
+      <h2>だれかの役に立ち、どこかで必要とされ、<br>いくつもの人生を生きられる時代へ。</h2>
+      <p>関係が網の目のように張りめぐらされ、どこにいても誰かとつながっていて、次に何が起きるか分からない。そこでは社会が前に進み、人が満たされる。そんな地域は、出ていっても、また戻ってきたくなる ― 表では「選ばれる岡山」、裏では「<span class="ura-glow">抜けられない岡山</span>」。</p>
       <div class="ura-btns" style="justify-content:center">
         <a class="u-btn primary" href="#sim">もう一度ネットワークを見る</a>
-        <a class="u-btn" href="#top">ページの先頭へ</a>
+        <a class="u-btn" href="#sat">27のサテライト</a>
       </div>
     </div>
     <p class="ura-disclaimer ura-wrap">本ページはOLIVE事務局の内部検討用コンセプトページです（検索エンジン非表示）。サテライトキャンパスの候補地・施設・開設時期・テーマ、シミュレーターの数値はすべてダミーまたは架空であり、関係機関の決定事項ではありません。「拡張生態系」は、人が生態系に積極的に関わることで自然状態を超える多様性と生産性をめざす考え方（協生農法などの実践から提唱された概念）を、地域づくりの比喩として借りたものです。</p>

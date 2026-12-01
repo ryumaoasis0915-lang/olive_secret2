@@ -12,6 +12,7 @@ if(typeof OKAYAMA_MAP === 'undefined' || typeof URA_SATS === 'undefined') return
 var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var SP = {}; URA_SPECIES.forEach(function(s){ SP[s.id] = s; });
 var SP_IDS = URA_SPECIES.map(function(s){ return s.id; });
+var WB_COLOR = '#ff8fb1';
 var PHASE_COLOR = {0:'#e6c25a', 1:'#26e0c8', 2:'#4f8fd6', 3:'#5d7d9c'};
 var SAT_BY = {}; URA_SATS.forEach(function(s){ SAT_BY[s.muni] = s; });
 var UNIV_BY = {}; URA_UNIVS.forEach(function(u){ UNIV_BY[u.muni] = u; });
@@ -93,7 +94,7 @@ var SIM = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var tip = document.getElementById('simTip');
   var elYear = document.getElementById('simYear'), elBadge = document.getElementById('simBadge');
-  var kS = document.getElementById('kStudents'), kE = document.getElementById('kEdges'), kD = document.getElementById('kDiv'), kI = document.getElementById('kInno');
+  var kS = document.getElementById('kStudents'), kE = document.getElementById('kEdges'), kD = document.getElementById('kDiv'), kI = document.getElementById('kInno'), kW = document.getElementById('kWb'), kWc = document.getElementById('kWc'), kWn = document.getElementById('kWn'), kWe = document.getElementById('kWe');
   var feedEl = document.getElementById('feed'), sparkEl = document.getElementById('spark');
   var endEl = document.getElementById('simEnd');
 
@@ -102,7 +103,7 @@ var SIM = (function(){
   var nodes = [], NB = {}, WORLD;
   var agents = [], edges = {}, bursts = [], floats = [];
   var year, mode = 'on', playing = !REDUCE, speed = 1, inView = false;
-  var innoTotal, history, ghost = null, ghostMode = null, lastFeed = 0, feedCount = 0, usedIdea = {};
+  var ghostWb = null, innoTotal, wb, wbHist, glints = [], lastWbFeed = 0, history, ghost = null, ghostMode = null, lastFeed = 0, feedCount = 0, usedIdea = {};
   var enabled = {}; SP_IDS.forEach(function(id){ enabled[id] = true; });
   var selected = null, hover = null, onSelectCb = null, ended = false;
 
@@ -153,10 +154,11 @@ var SIM = (function(){
 
   /* ---- 初期化 ---- */
   function reset(){
-    year = Y0; agents = []; edges = {}; bursts = []; floats = []; innoTotal = 0; history = [[Y0,0]];
+    year = Y0; agents = []; edges = {}; bursts = []; floats = []; glints = []; innoTotal = 0; history = [[Y0,0]];
+    wb = {c:0, n:0, e:0}; wbHist = [[Y0,0]]; lastWbFeed = 0;
     lastFeed = 0; feedCount = 0; usedIdea = {}; ended = false; endEl.classList.remove('show');
-    nodes.concat([WORLD]).forEach(function(n){ n.live = {}; n.mem = {}; n.inno = 0; n.pulse = 0; n.div = 0; });
-    feedEl.innerHTML = '<li>' + (mode === 'on' ? 'サテライトが開くと、ここにイノベーションが流れます。' : 'サテライトのない「今の構造」で動かしています。') + '</li>';
+    nodes.concat([WORLD]).forEach(function(n){ n.live = {}; n.mem = {}; n.inno = 0; n.wb = 0; n.warm = 0; n.pulse = 0; n.div = 0; });
+    feedEl.innerHTML = '<li>' + (mode === 'on' ? 'サテライトが開くと、ここにイノベーションとWell-beingが流れます。' : 'サテライトのない「今の構造」で動かしています。') + '</li>';
     elBadge.textContent = mode === 'on' ? '拡張生態系モード（サテライトあり）' : '今の構造（サテライトなし）';
     elBadge.classList.toggle('off', mode === 'off');
     // 最初の学生を少し
@@ -281,15 +283,57 @@ var SIM = (function(){
     var k2 = mode === 'on' ? (Math.random() < 0.7 ? 2 : 1) : (Math.random() < 0.3 ? 1 : 0);
     for(var i=0;i<k2;i++){ spawn(Math.random() < 0.5 ? n : null); }
     pushFeed(n, text, sps, !!cross);
+    wellbeing(n, sps[0], 'c');
   }
   function short(name){ return name.replace(/(市|町|村)$/,''); }
+
+  /* ---- Well-being の文：役に立つ歓び・必要とされる誇り・いくつもの人生を生きる自由 ---- */
+  var WB_KIND = {
+    c:{label:'役に立つ歓び',  color:'#ffb86b'},
+    n:{label:'必要とされる誇り', color:'#ff8fb1'},
+    e:{label:'いくつもの人生', color:'#c9a6ff'}
+  };
+  var WB_TXT = {
+    c:{
+      med:['ひとり暮らしの高齢者の、毎朝の話し相手になった','診療所の待ち時間を、おしゃべりの時間に変えた'],
+      eng:['「{s}」の困りごとを、小さなアプリで解決した','壊れたままの機械を、町工場の人と直した'],
+      agr:['「{s}」の手入れを手伝い、収穫を分け合った','耕作放棄地に、もう一度花を咲かせた'],
+      edu:['放課後の子どもたちと、宿題と夕暮れを共にした','不登校の中学生の、最初の居場所になった'],
+      biz:['商店街の店主と、売り方をいちから考え直した','「{s}」の売上を、去年より少しだけ伸ばした'],
+      art:['「{s}」の物語を映像にして、遠くの家族に届けた','閉じていた空き家に、灯りと絵を戻した'],
+      intl:['「{s}」を母国のことばで世界に紹介した','地元の小学校で、母国の料理と遊びを教えた'],
+      hs:['地元の大人と一緒に「{s}」の課題を調べ、提案した','祖父母の町のために、はじめて企画を立てた'],
+      pro:['若い学生に、30年かけて磨いた技を手渡した','東京で培った経験を、町の役場で生かした']
+    },
+    n:['「来年も、来てね」と言われた','地域の寄り合いに、毎月呼ばれるようになった','下宿先の家族の一員になった','祭りの担い手として、名前で呼ばれた','「{s}」に、いないと困る人になった','卒業後も、相談の電話がかかってくるようになった'],
+    e:['「{s}」で、まったく違う専攻の仲間と一週間暮らした','漁師や農家と、夜明けから一日を働いた','もうひとつの人生のような1か月を過ごした','留学生と一緒に、はじめて地元の祭りに出た','都会では出会えない大人に、生き方を教わった','「{s}」で、自分の知らなかった得意に出会った']
+  };
+  function wellbeing(n, sp, kind){
+    kind = kind || pick(['c','c','n','e','e']);
+    wb[kind]++; n.wb++; n.warm = Math.min(1.5, n.warm + 0.35);
+    glints.push({x:n.x + rnd(-8,8), y:n.y + rnd(-4,4), t:0, c:WB_KIND[kind].color});
+    var tpl = kind === 'c' ? pick(WB_TXT.c[sp]) : pick(WB_TXT[kind]);
+    var seed = n.sat ? pick(n.sat.seeds) : 'まち';
+    var now = performance.now();
+    if(now - lastWbFeed < (speed > 1 ? 900 : 1500)) return;
+    lastWbFeed = now;
+    clearPlaceholder();
+    var li = document.createElement('li'); li.className = 'wbi';
+    li.innerHTML = '<span class="y">' + Math.floor(year) + '</span><span class="w">' + esc(n.name) + '</span>' +
+      '<span class="wbtag" style="background:' + WB_KIND[kind].color + '">' + WB_KIND[kind].label + '</span>' +
+      '<span class="dots"><i style="background:' + SP[sp].color + '"></i></span><br>' + esc(({pro:'社会人研究員が、',hs:'高校生が、',intl:'留学生が、'}[sp] || SP[sp].name.split('・')[0] + 'の学生が、') + tpl.replace('{s}', seed));
+    feedEl.insertBefore(li, feedEl.firstChild);
+    while(feedEl.children.length > 30) feedEl.removeChild(feedEl.lastChild);
+  }
+  function clearPlaceholder(){
+    if(feedEl.children.length === 1 && !feedEl.firstChild.querySelector('.y')) feedEl.innerHTML = '';
+  }
   function pushFeed(n, text, sps, cross){
     feedCount++;
     var now = performance.now();
     if(now - lastFeed < (speed > 1 ? 520 : 820)) return;
     lastFeed = now;
-    if(feedEl.firstChild && !feedEl.firstChild.querySelector) feedEl.innerHTML = '';
-    if(feedEl.children.length === 1 && !feedEl.firstChild.querySelector('.y')) feedEl.innerHTML = '';
+    clearPlaceholder();
     var li = document.createElement('li');
     li.innerHTML = '<span class="y">' + Math.floor(year) + '</span><span class="w">' + esc(n.name) + '</span>' + (cross ? '<span class="cross">地域間</span>' : '') +
       '<span class="dots">' + sps.map(function(id){ return '<i style="background:' + SP[id].color + '"></i>'; }).join('') + '</span><br>' + esc(text);
@@ -335,6 +379,9 @@ var SIM = (function(){
         a.x = a.node.x + Math.cos(a.ang)*a.rad; a.y = a.node.y + Math.sin(a.ang)*a.rad*0.8;
         if(a.stay <= 0){
           var n0 = a.node; n0.live[a.sp] = Math.max(0,(n0.live[a.sp]||0)-1);
+          // 滞在の終わりに、Well-being が生まれる（共に暮らす場所ほど生まれやすい）
+          var pw = isSatOpen(n0) ? 0.55 + 0.06*Math.min(n0.div,6) : 0.1;
+          if(enabled[a.sp] && Math.random() < pw) wellbeing(n0, a.sp);
           var hopP = mode === 'on' ? (0.32 + prog*0.38) : 0.08;
           if(a.hops < 4 && Math.random() < hopP){
             var nx = chooseDest(n0, a.sp);
@@ -355,6 +402,7 @@ var SIM = (function(){
     nodes.forEach(function(n){
       SP_IDS.forEach(function(id){ if(n.mem[id]) n.mem[id] *= decay; });
       n.pulse = Math.max(0, n.pulse - dt*1.4);
+      n.warm = Math.max(0, n.warm - dt*0.35);
       var ps = present(n); n.div = ps.length;
       if(isOpen(n)){
         // シャノン指数
@@ -373,10 +421,11 @@ var SIM = (function(){
     var ed = Math.exp(-dy*0.12);
     for(var k in edges){ var e = edges[k]; e.w *= ed; e.flash = Math.max(0, e.flash - dt*0.9); if(e.w < 0.05) delete edges[k]; }
     for(i=bursts.length-1;i>=0;i--){ bursts[i].t += dt*0.9; if(bursts[i].t >= 1) bursts.splice(i,1); }
+    for(i=glints.length-1;i>=0;i--){ glints[i].t += dt*0.55; if(glints[i].t >= 1) glints.splice(i,1); }
     for(i=floats.length-1;i>=0;i--){ floats[i].t += dt*0.45; if(floats[i].t >= 1) floats.splice(i,1); }
 
     histAcc += dy;
-    if(histAcc >= 0.2){ histAcc = 0; history.push([year, innoTotal]); drawSpark(); }
+    if(histAcc >= 0.2){ histAcc = 0; history.push([year, innoTotal]); wbHist.push([year, wb.c+wb.n+wb.e]); drawSpark(); }
 
     // 表示
     var eCount = 0; for(var k3 in edges){ if(edges[k3].w >= 1) eCount++; }
@@ -384,6 +433,8 @@ var SIM = (function(){
     kE.textContent = eCount.toLocaleString();
     kD.textContent = (divN ? divSum/divN : 0).toFixed(2);
     kI.textContent = innoTotal.toLocaleString();
+    kW.textContent = (wb.c+wb.n+wb.e).toLocaleString();
+    kWc.textContent = wb.c.toLocaleString(); kWn.textContent = wb.n.toLocaleString(); kWe.textContent = wb.e.toLocaleString();
     elYear.innerHTML = Math.floor(year) + '<small>YEAR ／ サテライト ' + openSats + ' / 27 開設</small>';
 
     if(year >= Y1 && !ended) finish();
@@ -391,18 +442,19 @@ var SIM = (function(){
 
   function finish(){
     ended = true; playing = false; syncPlay();
-    history.push([Y1, innoTotal]); drawSpark();
+    history.push([Y1, innoTotal]); wbHist.push([Y1, wb.c+wb.n+wb.e]); drawSpark();
+    var wbT = wb.c+wb.n+wb.e;
     var eCount = 0; for(var k in edges){ if(edges[k].w >= 1) eCount++; }
     var cmp = '';
     if(ghost && ghostMode !== mode){
       var g = ghost[ghost.length-1][1];
       cmp = mode === 'on'
-        ? '同じ20年を「サテライトなし」で動かしたときは ' + g.toLocaleString() + ' 件。'
-        : '「サテライトあり」で動かしたときは ' + g.toLocaleString() + ' 件でした。';
+        ? '同じ20年を「サテライトなし」で動かしたときは、イノベーション ' + g.toLocaleString() + ' 件、Well-being ' + ghostWb[ghostWb.length-1][1].toLocaleString() + '。'
+        : '「サテライトあり」で動かしたときは、イノベーション ' + g.toLocaleString() + ' 件、Well-being ' + ghostWb[ghostWb.length-1][1].toLocaleString() + 'でした。';
     }
-    document.getElementById('endTitle').textContent = mode === 'on' ? '2047年、岡山は生態系になった。' : '2047年、今の構造のまま。';
-    document.getElementById('endText').innerHTML = 'イノベーション <b class="ura-gold">' + innoTotal.toLocaleString() + '</b> 件、地域どうしの関係の線 <b class="ura-glow">' + eCount + '</b> 本。<br>' + cmp +
-      (mode === 'on' ? '<br>違いを生んだのは、種が<b>混ざる場所の数</b>と、そこを<b>渡り歩く学生</b>です。' : '<br>学生は県南のキャンパス都市にとどまり、種は混ざりにくいまま。高校生の一部は県外へ。');
+    document.getElementById('endTitle').textContent = mode === 'on' ? '2047年、岡山は、実りつづける生態系になった。' : '2047年、今の構造のまま。';
+    document.getElementById('endText').innerHTML = 'イノベーション <b class="ura-gold">' + innoTotal.toLocaleString() + '</b> 件、Well-being <b style="color:#ff8fb1">' + wbT.toLocaleString() + '</b>、関係の線 <b class="ura-glow">' + eCount + '</b> 本。<br>' + cmp +
+      (mode === 'on' ? '<br>だれかの役に立ち、どこかで必要とされ、いくつもの人生を生きる。<br>その実りは、種が<b>混ざる場所の数</b>から生まれます。' : '<br>学生は県南のキャンパス都市にとどまり、種は混ざりにくいまま。高校生の一部は県外へ。');
     document.getElementById('endCompare').textContent = mode === 'on' ? 'サテライトなしと比べる' : 'サテライトありで見る';
     endEl.classList.add('show');
   }
@@ -488,6 +540,22 @@ var SIM = (function(){
       }
     });
 
+    // Well-being のあたたかい光
+    ctx.globalCompositeOperation = 'lighter';
+    nodes.forEach(function(n){
+      if(n.warm <= 0.02 || !isOpen(n)) return;
+      var p = P(n.x,n.y), r = 14 + n.warm*22;
+      var g = ctx.createRadialGradient(p[0],p[1],r*0.3,p[0],p[1],r);
+      g.addColorStop(0,'rgba(255,143,177,0)'); g.addColorStop(0.7,'rgba(255,160,150,' + (0.16*n.warm) + ')'); g.addColorStop(1,'rgba(255,143,177,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0],p[1],r,0,7); ctx.fill();
+    });
+    glints.forEach(function(gl){
+      var p = P(gl.x,gl.y), yy = p[1] - gl.t*30, al = gl.t < 0.2 ? gl.t/0.2 : 1 - gl.t, rr = 2.2 + (1-gl.t)*1.5;
+      ctx.fillStyle = hexA(gl.c, al); ctx.beginPath(); ctx.arc(p[0], yy, rr, 0, 7); ctx.fill();
+      ctx.fillStyle = hexA(gl.c, al*0.25); ctx.beginPath(); ctx.arc(p[0], yy, rr*3.2, 0, 7); ctx.fill();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+
     // 浮かぶ文字
     ctx.font = '700 ' + Math.max(10, fs-1) + 'px "Zen Kaku Gothic New", sans-serif';
     floats.forEach(function(f){
@@ -499,13 +567,14 @@ var SIM = (function(){
   }
 
   function drawSpark(){
-    var all = history.concat(ghost || []);
-    var maxY = 10; all.forEach(function(h){ if(h[1] > maxY) maxY = h[1]; });
-    function line(arr){ return arr.map(function(h,i){ var x = (h[0]-Y0)/(Y1-Y0)*318 + 1, y = 66 - h[1]/maxY*60; return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join(' '); }
+    function mx(arr){ var m = 10; (arr||[]).forEach(function(h){ if(h[1] > m) m = h[1]; }); return m; }
+    var mI = Math.max(mx(history), mx(ghost)), mW = Math.max(mx(wbHist), mx(ghostWb));
+    function line(arr, m){ return arr.map(function(h,i){ var x = (h[0]-Y0)/(Y1-Y0)*318 + 1, y = 66 - h[1]/m*56; return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join(' '); }
     var html = '<line x1="0" y1="66.5" x2="320" y2="66.5" stroke="rgba(150,210,255,.18)"/>';
-    if(ghost) html += '<path d="' + line(ghost) + '" fill="none" stroke="#6c8aa3" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>';
-    html += '<path d="' + line(history) + '" fill="none" stroke="#e6c25a" stroke-width="2" vector-effect="non-scaling-stroke"/>';
-    html += '<text x="2" y="10" fill="#6c8aa3" font-size="9">イノベーション累計（2027→2047）</text>';
+    if(ghost) html += '<path d="' + line(ghost, mI) + '" fill="none" stroke="#6c8aa3" stroke-width="1.2" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>';
+    if(ghostWb) html += '<path d="' + line(ghostWb, mW) + '" fill="none" stroke="#8a6a7a" stroke-width="1.2" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>';
+    html += '<path d="' + line(wbHist, mW) + '" fill="none" stroke="#ff8fb1" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+    html += '<path d="' + line(history, mI) + '" fill="none" stroke="#e6c25a" stroke-width="2" vector-effect="non-scaling-stroke"/>';
     sparkEl.innerHTML = html;
   }
 
@@ -528,7 +597,7 @@ var SIM = (function(){
   document.getElementById('btnSpeed').addEventListener('click', function(){ si = (si+1)%SPEEDS.length; speed = SPEEDS[si]; this.textContent = '速さ ×' + speed; });
   function setMode(m){
     if(m === mode) return;
-    if(history.length > 3){ ghost = history.slice(); ghostMode = mode; }
+    if(history.length > 3){ ghost = history.slice(); ghostWb = wbHist.slice(); ghostMode = mode; }
     mode = m;
     document.getElementById('btnModeOn').setAttribute('aria-pressed', m === 'on');
     document.getElementById('btnModeOff').setAttribute('aria-pressed', m === 'off');
@@ -664,6 +733,12 @@ var SIM = (function(){
     if(lblEls[muni] && !(SAT_BY[muni].star || SAT_BY[muni].real)) lblEls[muni].textContent = (on || muni === current) ? muni : '';
   }
 
+  function wbEx(sat){
+    var sp = SP[sat.wants[0]].name.split('・')[0], sp2 = SP[sat.wants[1]].name.split('・')[0], seed = sat.seeds[0];
+    return '<li><b>役に立つ歓び</b> ― ' + esc(sp) + 'の学生が、「' + esc(seed) + '」の困りごとを地域の人と解く</li>' +
+           '<li><b>必要とされる誇り</b> ― 「来年も来てね」と言われ、' + esc(sat.muni) + 'に“自分の居場所”ができる</li>' +
+           '<li><b>いくつもの人生</b> ― ' + esc(sp2) + 'の仲間と暮らし、都会では出会えない大人に生き方を教わる</li>';
+  }
   function select(muni, fromMap){
     var sat = SAT_BY[muni]; if(!sat) return;
     if(current){ pinEls[current].classList.remove('on'); hl(current, false); }
@@ -690,6 +765,7 @@ var SIM = (function(){
       '<dl><dt>かたち</dt><dd>' + esc(sat.type) + '</dd><dt>テーマ</dt><dd>' + esc(sat.theme) + '</dd><dt>地域の資源</dt><dd>' + esc(sat.seeds.join('・')) + '</dd>' +
       '<dt>来てほしい種</dt><dd><div class="sp-chips">' + wants + '</div></dd></dl>' +
       '<p style="font-size:.76rem;letter-spacing:.14em;color:#6c8aa3;font-weight:700;margin:0 0 6px">ここで起こりそうなイノベーション（例）</p><ul class="ideas">' + ideas + '</ul>' +
+      '<p style="font-size:.76rem;letter-spacing:.14em;color:#6c8aa3;font-weight:700;margin:0 0 6px">ここで育つWell-being（例）</p><ul class="ideas wb">' + wbEx(sat) + '</ul>' +
       '<p style="font-size:.76rem;letter-spacing:.14em;color:#6c8aa3;font-weight:700;margin:0 0 8px">つながりやすい拠点（地図の点線）</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">' + relHtml + '</div>' +
       '<button type="button" class="u-btn sm primary" id="goSim">シミュレーターでこの拠点を見る ↑</button>';
     detail.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click', function(){ select(b.dataset.go, false); }); });
