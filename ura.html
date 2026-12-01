@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裏OLIVE ― ほんとのねらい｜岡山を、ひとつの拡張生態系にする</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="OLIVEのほんとのねらい。多種多様な学生が27市町村に関係を張りめぐらせ、岡山全体をイノベーションが起こりつづける拡張生態系にする。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove("no-js");</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 34C20 34 8 28 8 16C8 9 13 4 20 4C27 4 32 9 32 16C32 28 20 34 20 34Z' fill='none' stroke='%2326e0c8' stroke-width='2.6'/%3E%3Cpath d='M20 34V10' stroke='%2326e0c8' stroke-width='2.6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#040d16">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ================= 裏OLIVE（このページだけのスタイル） ================= */
+body.ura{
+  --u-bg:#040d16; --u-bg2:#071827; --u-panel:rgba(12,32,50,.72);
+  --u-line:rgba(150,210,255,.14); --u-line2:rgba(150,210,255,.28);
+  --u-ink:#e8f3fb; --u-soft:#9fbbd2; --u-dim:#6c8aa3;
+  --u-glow:#26e0c8; --u-gold:#e6c25a; --u-pink:#ff6b8b;
+  background:radial-gradient(1200px 700px at 80% -10%, #0e2f4a 0%, transparent 60%),
+             radial-gradient(900px 600px at -10% 40%, #0b2a26 0%, transparent 60%), var(--u-bg) !important;
+  color:var(--u-ink);
+}
+body.ura::before, body.ura::after{ display:none !important; }
+body.ura header.site{ background:rgba(4,13,22,.78); border-bottom-color:var(--u-line); }
+body.ura footer{ background:#02070c !important; }
+.ura-wrap{ max-width:1240px; margin:0 auto; padding:0 clamp(18px,4vw,48px); }
+.ura-sec{ padding:clamp(56px,8vw,104px) 0; border-bottom:1px solid var(--u-line); position:relative; }
+.ura-eyebrow{ font-family:var(--sans); font-size:.74rem; letter-spacing:.22em; text-transform:uppercase; color:var(--u-glow); font-weight:700; margin:0 0 14px; }
+.ura h2{ font-family:var(--serif); font-size:clamp(1.55rem,3.2vw,2.4rem); line-height:1.45; margin:0 0 18px; color:var(--u-ink); font-weight:700; }
+.ura p.lead{ color:var(--u-soft); font-size:1.02rem; line-height:2; max-width:760px; margin:0; }
+.ura-glow{ color:var(--u-glow); }
+.ura-gold{ color:var(--u-gold); }
+
+/* --- hero --- */
+.ura-hero{ position:relative; min-height:min(92vh,820px); display:flex; align-items:center; overflow:hidden; border-bottom:1px solid var(--u-line); }
+#heroNet{ position:absolute; inset:0; width:100%; height:100%; opacity:.9; }
+.ura-hero .ura-wrap{ position:relative; z-index:2; width:100%; }
+.ura-stamp{ display:inline-flex; gap:10px; align-items:center; font-size:.76rem; letter-spacing:.18em; color:var(--u-gold); border:1px solid rgba(230,194,90,.45); padding:6px 14px; border-radius:999px; margin-bottom:26px; background:rgba(230,194,90,.06); }
+.ura-stamp i{ width:7px; height:7px; border-radius:50%; background:var(--u-gold); box-shadow:0 0 10px var(--u-gold); animation:uPulse 1.8s infinite; }
+@keyframes uPulse{ 50%{ opacity:.25; } }
+.ura-hero h1{ font-family:var(--serif); font-weight:800; font-size:clamp(2.1rem,5.6vw,4.4rem); line-height:1.3; margin:0 0 26px; letter-spacing:.02em; text-shadow:0 0 40px rgba(4,13,22,.9); }
+.ura-hero h1 small{ display:block; font-size:.38em; font-weight:600; color:var(--u-soft); letter-spacing:.14em; margin-bottom:14px; }
+.ura-hero h1 em{ font-style:normal; background:linear-gradient(90deg,#26e0c8,#4fc3f7 45%,#b388ff 80%,#ff6b8b); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ura-hero .sub{ font-size:clamp(1rem,1.6vw,1.14rem); line-height:2.05; color:var(--u-soft); max-width:690px; margin:0 0 34px; text-shadow:0 0 24px rgba(4,13,22,1); }
+.ura-btns{ display:flex; gap:12px; flex-wrap:wrap; }
+.u-btn{ display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:999px; font-weight:700; font-size:.95rem; text-decoration:none; cursor:pointer; border:1px solid var(--u-line2); color:var(--u-ink); background:rgba(255,255,255,.04); transition:all .2s; font-family:var(--sans); }
+.u-btn:hover{ border-color:var(--u-glow); color:#fff; box-shadow:0 0 0 4px rgba(38,224,200,.12); }
+.u-btn.primary{ background:linear-gradient(90deg,#1bbfa8,#2d9bd6); border-color:transparent; color:#03121c; }
+.u-btn.primary:hover{ color:#03121c; filter:brightness(1.1); }
+.u-btn.sm{ padding:8px 15px; font-size:.84rem; }
+.u-btn[aria-pressed="true"]{ background:rgba(38,224,200,.16); border-color:var(--u-glow); color:#fff; }
+
+/* --- 表と裏 --- */
+.omote-ura{ display:grid; grid-template-columns:1fr 70px 1fr; gap:0; margin-top:38px; align-items:stretch; }
+.ou-card{ border:1px solid var(--u-line); border-radius:20px; padding:30px 30px 26px; background:var(--u-panel); }
+.ou-card.omote{ opacity:.82; }
+.ou-card.ura-side{ border-color:rgba(38,224,200,.45); box-shadow:0 0 60px -30px rgba(38,224,200,.7); }
+.ou-card .tag{ font-size:.72rem; letter-spacing:.2em; font-weight:700; color:var(--u-dim); }
+.ou-card.ura-side .tag{ color:var(--u-glow); }
+.ou-card h3{ font-family:var(--serif); font-size:1.28rem; margin:10px 0 16px; line-height:1.6; }
+.ou-card ul{ list-style:none; padding:0; margin:0; }
+.ou-card li{ padding:9px 0 9px 22px; border-top:1px dashed var(--u-line); position:relative; color:var(--u-soft); font-size:.93rem; line-height:1.75; }
+.ou-card li::before{ content:""; position:absolute; left:3px; top:17px; width:7px; height:7px; border-radius:50%; background:var(--u-dim); }
+.ou-card.ura-side li::before{ background:var(--u-glow); box-shadow:0 0 8px var(--u-glow); }
+.ou-card li b{ color:var(--u-ink); }
+.ou-flip{ display:flex; align-items:center; justify-content:center; font-size:1.6rem; color:var(--u-glow); }
+
+/* --- 拡張生態系 --- */
+.eco-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(24px,4vw,56px); align-items:start; margin-top:12px; }
+.eco-def{ border-left:3px solid var(--u-glow); padding:4px 0 4px 22px; margin:26px 0 0; }
+.eco-def p{ margin:0 0 10px; color:var(--u-soft); line-height:1.95; font-size:.96rem; }
+.eco-def strong{ color:var(--u-ink); }
+.eco-curve{ margin:26px 0 0; border:1px solid var(--u-line); border-radius:16px; padding:18px 18px 10px; background:rgba(0,0,0,.18); }
+.eco-curve svg{ width:100%; height:auto; display:block; }
+.eco-curve figcaption{ font-size:.78rem; color:var(--u-dim); padding:6px 4px 4px; line-height:1.7; }
+.map-table{ width:100%; border-collapse:separate; border-spacing:0; font-size:.92rem; }
+.map-table th, .map-table td{ padding:13px 14px; border-bottom:1px solid var(--u-line); text-align:left; vertical-align:top; line-height:1.7; }
+.map-table thead th{ font-size:.74rem; letter-spacing:.16em; color:var(--u-dim); font-weight:700; border-bottom:1px solid var(--u-line2); }
+.map-table td:first-child{ color:var(--u-glow); font-weight:700; white-space:nowrap; width:8.5em; }
+.map-table td:nth-child(2){ color:var(--u-soft); width:34%; }
+.map-table td:last-child{ color:var(--u-ink); }
+
+/* --- シミュレーター --- */
+.sim-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
+.sim{ display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:18px; margin-top:30px; }
+.sim-stage{ position:relative; border:1px solid var(--u-line2); border-radius:22px; overflow:hidden; background:radial-gradient(circle at 50% 55%, #0a2236 0%, #040d16 75%); aspect-ratio:900/1005; max-height:86vh; }
+.sim-stage canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.sim-year{ position:absolute; left:20px; top:16px; font-family:var(--serif); font-weight:800; font-size:clamp(2.2rem,5vw,3.6rem); letter-spacing:.04em; color:rgba(232,243,251,.9); pointer-events:none; line-height:1; text-shadow:0 0 30px rgba(38,224,200,.35); }
+.sim-year small{ display:block; font-family:var(--sans); font-size:.72rem; letter-spacing:.2em; color:var(--u-dim); font-weight:700; margin-top:8px; }
+.sim-mode-badge{ position:absolute; right:16px; top:16px; font-size:.74rem; padding:6px 12px; border-radius:999px; background:rgba(4,13,22,.7); border:1px solid var(--u-line2); color:var(--u-soft); pointer-events:none; }
+.sim-mode-badge.off{ border-color:rgba(255,107,139,.6); color:#ffb3c2; }
+.sim-tip{ position:absolute; pointer-events:none; background:rgba(4,13,22,.94); border:1px solid var(--u-line2); border-radius:12px; padding:10px 12px; font-size:.8rem; line-height:1.6; min-width:200px; max-width:260px; transform:translate(12px,12px); display:none; z-index:5; }
+.sim-tip b{ font-size:.92rem; }
+.sim-tip .bars{ display:flex; height:6px; border-radius:3px; overflow:hidden; margin:7px 0 4px; background:rgba(255,255,255,.06); }
+.sim-end{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(4,13,22,.72); backdrop-filter:blur(2px); z-index:6; text-align:center; padding:24px; }
+.sim-end.show{ display:flex; }
+.sim-end .box{ max-width:420px; }
+.sim-end h3{ font-family:var(--serif); font-size:1.5rem; margin:0 0 12px; }
+.sim-end p{ color:var(--u-soft); line-height:1.9; margin:0 0 18px; font-size:.94rem; }
+
+.sim-side{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+.panel{ border:1px solid var(--u-line); border-radius:18px; background:var(--u-panel); padding:16px 18px; }
+.panel h4{ margin:0 0 10px; font-size:.74rem; letter-spacing:.18em; color:var(--u-dim); font-weight:700; }
+.ctrls{ display:flex; gap:8px; flex-wrap:wrap; }
+.kpis{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kpi{ background:rgba(255,255,255,.03); border:1px solid var(--u-line); border-radius:12px; padding:10px 12px; }
+.kpi b{ display:block; font-size:1.55rem; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.2; }
+.kpi small{ font-size:.72rem; color:var(--u-dim); }
+.kpi.hot b{ color:var(--u-gold); text-shadow:0 0 16px rgba(230,194,90,.5); }
+.spark{ width:100%; height:70px; display:block; margin-top:6px; }
+.spark-legend{ display:flex; gap:14px; font-size:.72rem; color:var(--u-dim); margin-top:4px; }
+.spark-legend i{ display:inline-block; width:16px; height:2px; vertical-align:middle; margin-right:5px; }
+.legend{ display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }
+.legend button{ all:unset; cursor:pointer; display:flex; align-items:center; gap:7px; font-size:.79rem; color:var(--u-soft); padding:3px 2px; border-radius:6px; }
+.legend button:hover{ color:#fff; }
+.legend button:focus-visible{ outline:2px solid var(--u-glow); }
+.legend button[aria-pressed="false"]{ opacity:.35; text-decoration:line-through; }
+.legend i{ width:10px; height:10px; border-radius:50%; flex:none; box-shadow:0 0 8px currentColor; }
+.feed{ list-style:none; margin:0; padding:0; max-height:250px; overflow:auto; scrollbar-width:thin; }
+.feed li{ font-size:.82rem; line-height:1.65; padding:8px 0; border-top:1px dashed var(--u-line); color:var(--u-soft); animation:feedIn .5s ease; }
+.feed li:first-child{ border-top:none; }
+.feed li .y{ color:var(--u-gold); font-weight:700; font-variant-numeric:tabular-nums; margin-right:6px; }
+.feed li .w{ color:var(--u-ink); font-weight:700; }
+.feed li .cross{ font-size:.68rem; color:#03121c; background:var(--u-glow); border-radius:4px; padding:0 5px; margin-left:4px; font-weight:700; }
+.feed li .dots{ display:inline-flex; gap:3px; margin-left:4px; vertical-align:middle; }
+.feed li .dots i{ width:7px; height:7px; border-radius:50%; }
+@keyframes feedIn{ from{ opacity:0; transform:translateY(-6px); } }
+.sim-note{ font-size:.76rem; color:var(--u-dim); line-height:1.8; margin-top:14px; }
+
+/* --- サテライト --- */
+.sat-layout{ display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:22px; margin-top:30px; align-items:start; }
+.sat-map{ position:sticky; top:84px; border:1px solid var(--u-line2); border-radius:22px; background:radial-gradient(circle at 50% 55%, #0b2438 0%, #040d16 80%); overflow:hidden; }
+.sat-map svg{ width:100%; height:auto; display:block; }
+.sat-map .muni{ fill:#0e2a40; stroke:#2b5677; stroke-width:1.1; transition:fill .25s; cursor:pointer; }
+.sat-map .muni:hover, .sat-map .muni.on{ fill:#16405f; }
+.sat-map .pin{ cursor:pointer; }
+.sat-map .pin .core{ transition:r .2s; }
+.sat-map .pin .halo{ fill:none; stroke-width:2; opacity:.0; }
+.sat-map .pin.on .halo, .sat-map .pin:hover .halo{ opacity:.9; }
+.sat-map .pin.dim{ opacity:.18; }
+.sat-map .pin .ring{ fill:none; stroke-width:1.6; transform-box:fill-box; transform-origin:center; animation:ring 2.6s ease-out infinite; }
+@keyframes ring{ from{ transform:scale(.6); opacity:.9; } to{ transform:scale(2.6); opacity:0; } }
+.sat-map .lbl{ font-family:var(--sans); font-size:17px; fill:#cfe3f2; font-weight:700; pointer-events:none; paint-order:stroke; stroke:#040d16; stroke-width:5px; }
+.sat-map .lbl.big{ font-size:21px; fill:#fff; }
+.sat-map .link{ fill:none; stroke:var(--u-glow); stroke-width:1.4; stroke-dasharray:4 6; opacity:.0; transition:opacity .3s; }
+.sat-map.has-sel .link.on{ opacity:.65; animation:dash 1.2s linear infinite; }
+@keyframes dash{ to{ stroke-dashoffset:-20; } }
+.sat-legend{ display:flex; flex-wrap:wrap; gap:8px 14px; padding:12px 16px 14px; border-top:1px solid var(--u-line); font-size:.76rem; color:var(--u-soft); }
+.sat-legend span{ display:inline-flex; align-items:center; gap:6px; }
+.sat-legend i{ width:11px; height:11px; border-radius:50%; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.chip{ all:unset; cursor:pointer; padding:7px 14px; border-radius:999px; border:1px solid var(--u-line2); font-size:.82rem; color:var(--u-soft); }
+.chip[aria-pressed="true"]{ border-color:var(--u-glow); color:#fff; background:rgba(38,224,200,.12); }
+.chip:focus-visible{ outline:2px solid var(--u-glow); }
+.sat-detail{ border:1px solid rgba(38,224,200,.5); border-radius:20px; padding:22px 24px; background:linear-gradient(160deg,rgba(38,224,200,.08),rgba(12,32,50,.8) 50%); margin-bottom:16px; box-shadow:0 0 60px -36px rgba(38,224,200,.9); }
+.sat-detail .muni-n{ font-size:.78rem; letter-spacing:.14em; color:var(--u-glow); font-weight:700; }
+.sat-detail h3{ font-family:var(--serif); font-size:1.45rem; margin:6px 0 4px; line-height:1.5; }
+.sat-detail .place{ font-size:.84rem; color:var(--u-soft); margin:0 0 14px; }
+.sat-detail .body{ font-size:.93rem; line-height:1.95; color:var(--u-ink); margin:0 0 14px; }
+.sat-detail dl{ display:grid; grid-template-columns:6.5em 1fr; gap:6px 12px; margin:0 0 14px; font-size:.86rem; }
+.sat-detail dt{ color:var(--u-dim); }
+.sat-detail dd{ margin:0; color:var(--u-soft); }
+.sp-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.sp-chip{ font-size:.74rem; padding:3px 9px 3px 7px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--u-line); display:inline-flex; align-items:center; gap:5px; color:var(--u-ink); }
+.sp-chip i{ width:8px; height:8px; border-radius:50%; }
+.ideas{ list-style:none; margin:0 0 16px; padding:0; }
+.ideas li{ font-size:.87rem; line-height:1.7; padding:7px 0 7px 22px; position:relative; color:var(--u-ink); }
+.ideas li::before{ content:"✦"; position:absolute; left:2px; color:var(--u-gold); }
+.badge{ display:inline-block; font-size:.7rem; font-weight:700; padding:2px 9px; border-radius:999px; letter-spacing:.06em; vertical-align:middle; margin-left:6px; }
+.badge.p0{ background:#e6c25a; color:#1b1300; }
+.badge.p1{ background:#26e0c8; color:#03121c; }
+.badge.p2{ background:#4f8fd6; color:#fff; }
+.badge.p3{ background:#3a5570; color:#dbe8f3; }
+.badge.star{ background:transparent; border:1px solid #ff6b8b; color:#ffb3c2; }
+.sat-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.sat-card{ all:unset; box-sizing:border-box; cursor:pointer; border:1px solid var(--u-line); border-radius:14px; padding:12px 14px; background:rgba(255,255,255,.025); transition:all .18s; display:block; }
+.sat-card:hover, .sat-card.on{ border-color:var(--u-glow); background:rgba(38,224,200,.07); }
+.sat-card:focus-visible{ outline:2px solid var(--u-glow); }
+.sat-card.star{ border-color:rgba(255,107,139,.45); }
+.sat-card .m{ font-size:.72rem; color:var(--u-dim); letter-spacing:.08em; }
+.sat-card .n{ font-size:.9rem; font-weight:700; line-height:1.5; margin-top:2px; color:var(--u-ink); }
+.sat-card .t{ font-size:.75rem; color:var(--u-soft); margin-top:4px; line-height:1.55; }
+.sat-card[hidden]{ display:none; }
+
+/* --- ルール --- */
+.rules{ display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:30px; }
+.rule{ border:1px solid var(--u-line); border-radius:18px; padding:20px 18px; background:var(--u-panel); }
+.rule .no{ font-family:var(--serif); font-size:2rem; color:var(--u-glow); font-weight:800; line-height:1; }
+.rule h3{ font-size:1rem; margin:12px 0 8px; line-height:1.55; }
+.rule p{ font-size:.84rem; color:var(--u-soft); line-height:1.85; margin:0; }
+
+.ura-close{ text-align:center; padding:clamp(70px,10vw,130px) 0; }
+.ura-close h2{ font-size:clamp(1.6rem,3.6vw,2.7rem); }
+.ura-close p{ color:var(--u-soft); line-height:2.1; max-width:640px; margin:0 auto 28px; }
+.ura-disclaimer{ font-size:.76rem; color:var(--u-dim); line-height:1.9; max-width:860px; margin:0 auto; padding:22px 0 40px; text-align:left; }
+
+@media (max-width:1040px){
+  .sim{ grid-template-columns:1fr; }
+  .sim-stage{ max-height:none; }
+  .rules{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:860px){
+  .omote-ura{ grid-template-columns:1fr; gap:14px; }
+  .ou-flip{ transform:rotate(90deg); height:30px; }
+  .eco-grid, .sat-layout{ grid-template-columns:1fr; }
+  .sat-map{ position:relative; top:0; }
+  .map-table td:nth-child(2){ width:auto; }
+}
+@media (max-width:560px){
+  .sim-end{ align-items:flex-start; overflow:auto; padding:56px 14px 14px; }
+  .sim-end h3{ font-size:1.12rem; }
+  .sim-end p{ font-size:.8rem; line-height:1.7; margin-bottom:10px; }
+  .sim-end .u-btn{ padding:9px 14px; font-size:.82rem; }
+  .sim-year{ font-size:1.9rem; }
+  .sat-list{ grid-template-columns:1fr; }
+  .rules{ grid-template-columns:1fr; }
+  .map-table td:first-child{ white-space:normal; width:auto; }
+}
+</style>
+</head>
+<body class="ura">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 34C20 34 8 28 8 16C8 9 13 4 20 4C27 4 32 9 32 16C32 28 20 34 20 34Z" stroke="#26e0c8" stroke-width="1.6"/>
+        <path d="M20 34V10" stroke="#26e0c8" stroke-width="1.6"/>
+        <path d="M20 22C20 22 14 21 13 15" stroke="#4fc3f7" stroke-width="1.2"/>
+        <path d="M20 16C20 16 26 15 27 9" stroke="#4fc3f7" stroke-width="1.2"/>
+      </svg>
+      <span class="brand-text">裏OLIVE<small>ほんとのねらい ― 岡山を拡張生態系にする</small></span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#omote">表と裏</a>
+      <a href="#eco">拡張生態系</a>
+      <a href="#sim">シミュレーター</a>
+      <a href="#sat">27のサテライト</a>
+      <a href="#rules">共生のルール</a>
+      <a href="index.html">表のサイトへ戻る</a>
+    </nav>
+    <button class="nav-toggle-btn" id="navToggleBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="ura">
+
+  <!-- ===== HERO ===== -->
+  <section class="ura-hero">
+    <canvas id="heroNet" aria-hidden="true"></canvas>
+    <div class="ura-wrap">
+      <span class="ura-stamp"><i></i>URA-OLIVE ／ 内部検討用・非公開</span>
+      <h1><small>OLIVEの、ほんとのねらい。</small>岡山を、ひとつの<br><em>拡張生態系</em>にする。</h1>
+      <p class="sub">表向きは「学ぶ・働く・暮らすの魅力を高める」。<br>でも、ほんとうにやりたいのは、<b>多種多様な学生を27市町村に放ち、関係を張りめぐらせ、イノベーションが勝手に起こりつづける岡山</b>をつくること。人が手を入れるほど豊かになる自然のように、学生が関わるほど豊かになる地域へ。</p>
+      <div class="ura-btns">
+        <a class="u-btn primary" href="#sim">ネットワークが育つ様子を見る ↓</a>
+        <a class="u-btn" href="#sat">27のサテライトキャンパス構想</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 表と裏 ===== -->
+  <section class="ura-sec" id="omote">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">Omote / Ura</p>
+      <h2>表のことばと、裏のねらい。</h2>
+      <p class="lead">表のサイトに書いてあることは、すべて本当です。ただ、それは「入口」の説明。裏から見ると、OLIVEは<b class="ura-glow">学生という多様な種を地域に植え、関係の密度でイノベーションを自己増殖させる装置</b>です。</p>
+      <div class="omote-ura">
+        <div class="ou-card omote">
+          <span class="tag">表 ― 公式サイトのことば</span>
+          <h3>三つの魅力を高め、<br>人の循環を太くする。</h3>
+          <ul>
+            <li>学ぶ・働く・暮らすの<b>三つの魅力</b>を高める</li>
+            <li>進学・就職・就職後の<b>三つのゲート</b>をひらく</li>
+            <li>つなげる・見立てる・動かす・還すの<b>4つの機能</b></li>
+            <li>県内の大学・高専の<b>PBLを地図で探せる</b></li>
+            <li>若者が「挑戦するなら岡山」と<b>選ぶ</b>未来へ</li>
+          </ul>
+        </div>
+        <div class="ou-flip" aria-hidden="true">⇄</div>
+        <div class="ou-card ura-side">
+          <span class="tag">裏 ― ほんとのねらい</span>
+          <h3>岡山全体を、イノベーションが<br>起こりまくる生態系にする。</h3>
+          <ul>
+            <li>学生を<b>「種（しゅ）」</b>として、看護も工学も芸術も留学生も、混ぜて地域に放つ</li>
+            <li>27市町村すべてを<b>サテライト＝生息地</b>にし、大学のないまちにも学生が住む</li>
+            <li>学生どうし・地域どうしの<b>関係の網</b>を、人が手を入れて意図的に濃くする</li>
+            <li>異なる種が出会う場所で<b>イノベーションが連鎖</b>し、それがまた人を呼ぶ</li>
+            <li>「選ばれる岡山」ではなく、<b>やめられない岡山</b>（関係が抜けられないほど面白い）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 拡張生態系 ===== -->
+  <section class="ura-sec" id="eco">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">Augmented Ecosystem</p>
+      <h2>「拡張生態系」という考え方を、地域に持ちこむ。</h2>
+      <div class="eco-grid">
+        <div>
+          <p class="lead">自然は放っておくのがいちばん、とは限らない。人が上手に手を入れることで、<b>放置した自然よりも多様で生産的な生態系</b>をつくれる ― それが拡張生態系の考え方です（協生農法などの実践から生まれた概念）。</p>
+          <div class="eco-def">
+            <p><strong>自然生態系</strong>：人が手を引くと、ゆっくり安定するが、多様性は頭打ちになる。</p>
+            <p><strong>単一栽培（モノカルチャー）</strong>：効率はいいが、多様性は低く、変化に弱い。</p>
+            <p><strong>拡張生態系</strong>：人が種を混ぜ、関係をつなぎ、攪乱を入れつづけることで、<span class="ura-glow">自然状態を超える多様性と生産性</span>に到達する。</p>
+          </div>
+          <figure class="eco-curve">
+            <svg viewBox="0 0 520 230" role="img" aria-label="時間とともに、単一栽培は低いまま、自然生態系はゆるやかに頭打ち、拡張生態系は自然状態を超えて伸びていく概念図">
+              <defs><linearGradient id="gAug" x1="0" x2="1"><stop offset="0" stop-color="#26e0c8"/><stop offset="1" stop-color="#b388ff"/></linearGradient></defs>
+              <g stroke="rgba(150,210,255,.16)"><line x1="50" y1="20" x2="50" y2="190"/><line x1="50" y1="190" x2="505" y2="190"/></g>
+              <text x="14" y="110" fill="#6c8aa3" font-size="12" transform="rotate(-90 14 110)" text-anchor="middle">多様性 × 生産性</text>
+              <text x="500" y="212" fill="#6c8aa3" font-size="12" text-anchor="end">時間（人が関わりつづける年月）→</text>
+              <path d="M50 170 C150 168 300 166 500 165" fill="none" stroke="#6c8aa3" stroke-width="2" stroke-dasharray="5 5"/>
+              <text x="500" y="158" fill="#6c8aa3" font-size="12" text-anchor="end">単一栽培（同じ大学・同じ学部だけ）</text>
+              <path d="M50 170 C140 120 240 96 500 92" fill="none" stroke="#9fbbd2" stroke-width="2.2"/>
+              <text x="500" y="84" fill="#9fbbd2" font-size="12" text-anchor="end">自然生態系（放っておく）</text>
+              <path d="M50 170 C150 130 230 100 300 78 C370 56 430 38 500 22" fill="none" stroke="url(#gAug)" stroke-width="3.4"/>
+              <circle cx="500" cy="22" r="5" fill="#b388ff"/>
+              <text x="296" y="48" fill="#26e0c8" font-size="13" font-weight="700" text-anchor="end">拡張生態系（混ぜて、つないで、攪乱する）</text>
+            </svg>
+            <figcaption>概念図。数値ではなく考え方を示したものです。</figcaption>
+          </figure>
+        </div>
+        <div>
+          <table class="map-table">
+            <thead><tr><th>生態系では</th><th>意味</th><th>OLIVEでは</th></tr></thead>
+            <tbody>
+              <tr><td>種（しゅ）</td><td>性質の異なる生きもの</td><td>多種多様な学生：看護・工学・農・教育・経営・芸術、留学生、高校生、社会人研究員</td></tr>
+              <tr><td>生息地</td><td>種が暮らし、根づく場所</td><td>27市町村のサテライトキャンパス（大学のないまちにも）</td></tr>
+              <tr><td>共生関係</td><td>種と種が助け合う関係</td><td>PBL、住み込み、地域の仕事、祭り、下宿先の家族</td></tr>
+              <tr><td>受粉・種子散布</td><td>移動する種が、離れた場所をつなぐ</td><td>サテライトを渡り歩く学生が、地域どうしをつなぐ</td></tr>
+              <tr><td>攪乱（かくらん）</td><td>小さな変化が多様性を生む</td><td>新しいプロジェクト、失敗、よそ者の視点</td></tr>
+              <tr><td>遷移</td><td>生態系が時間とともに豊かになる</td><td>関係が積み重なり、地域の産業や暮らしが変わる</td></tr>
+              <tr><td>生産性</td><td>生態系がうみだす実り</td><td><b class="ura-gold">イノベーション</b>（新しい事業・仕組み・研究・作品）</td></tr>
+              <tr><td>人の手入れ</td><td>拡張生態系の要</td><td><b class="ura-glow">OLIVE</b>（混ぜる・つなぐ・攪乱を入れつづける）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== シミュレーター ===== -->
+  <section class="ura-sec" id="sim">
+    <div class="ura-wrap">
+      <div class="sim-head">
+        <div>
+          <p class="ura-eyebrow">Ecosystem Simulator 2027 → 2047</p>
+          <h2>ネットワークが、拡張していく。</h2>
+          <p class="lead">光の粒ひとつが学生ひとり。色が「種」です。サテライトが開くたびに学生が流れこみ、関係の線が太くなり、<b class="ura-gold">異なる種が出会った場所で、イノベーションが弾けます</b>。そのイノベーションがまた次の学生を呼ぶ ― 正のループを見てください。</p>
+        </div>
+      </div>
+
+      <div class="sim">
+        <div class="sim-stage" id="simStage">
+          <canvas id="simCanvas" aria-label="岡山県27市町村の地図の上で、学生が移動し関係の線が増え、イノベーションが発生していく動的なシミュレーション" role="img"></canvas>
+          <div class="sim-year" id="simYear">2027<small>YEAR ／ サテライト 0 / 27 開設</small></div>
+          <div class="sim-mode-badge" id="simBadge">拡張生態系モード（サテライトあり）</div>
+          <div class="sim-tip" id="simTip"></div>
+          <div class="sim-end" id="simEnd"><div class="box">
+            <h3 id="endTitle">2047年</h3>
+            <p id="endText"></p>
+            <div class="ura-btns" style="justify-content:center">
+              <button class="u-btn primary" id="endReplay">もう一度</button>
+              <button class="u-btn" id="endCompare">サテライトなしと比べる</button>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="sim-side">
+          <div class="panel">
+            <h4>操作</h4>
+            <div class="ctrls">
+              <button class="u-btn sm" id="btnPlay" aria-pressed="true">⏸ 一時停止</button>
+              <button class="u-btn sm" id="btnRestart">↺ 2027年から</button>
+              <button class="u-btn sm" id="btnSpeed">速さ ×1</button>
+            </div>
+            <div class="ctrls" style="margin-top:8px">
+              <button class="u-btn sm" id="btnModeOn" aria-pressed="true">サテライトあり</button>
+              <button class="u-btn sm" id="btnModeOff" aria-pressed="false">サテライトなし（今の構造）</button>
+            </div>
+            <p class="sim-note" style="margin-top:10px">市町村の光をクリックすると、その拠点の関係が強調されます。もう一度クリックで解除。</p>
+          </div>
+
+          <div class="panel">
+            <h4>いまの生態系</h4>
+            <div class="kpis">
+              <div class="kpi"><b id="kStudents">0</b><small>動いている学生</small></div>
+              <div class="kpi"><b id="kEdges">0</b><small>地域どうしの関係の線</small></div>
+              <div class="kpi"><b id="kDiv">0.00</b><small>種の多様度（平均）</small></div>
+              <div class="kpi hot"><b id="kInno">0</b><small>イノベーション累計</small></div>
+            </div>
+            <svg class="spark" id="spark" viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="spark-legend"><span><i style="background:#e6c25a"></i>いまの実行</span><span><i style="background:#6c8aa3"></i>直前の別モード</span></div>
+          </div>
+
+          <div class="panel">
+            <h4>学生の種（クリックで出し入れ）</h4>
+            <div class="legend" id="legend"></div>
+          </div>
+
+          <div class="panel" style="flex:1">
+            <h4>いま起きたイノベーション</h4>
+            <ul class="feed" id="feed"><li>シミュレーションが始まると、ここに流れます。</li></ul>
+          </div>
+        </div>
+      </div>
+      <p class="sim-note">※ これは考え方を見せるための模型（エージェントモデル）です。学生の数・発生確率・イノベーションの内容はすべて架空で、予測ではありません。「異なる種が同じ場所に居合わせるほど新しいことが起きやすい」「サテライトが分散しているほど出会いの組み合わせが増える」という仮説だけを動きにしています。</p>
+    </div>
+  </section>
+
+  <!-- ===== サテライト ===== -->
+  <section class="ura-sec" id="sat">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">27 Satellite Campuses</p>
+      <h2>27市町村すべてに、学生が住む場所を。</h2>
+      <p class="lead">県内の大学が持ち寄って、大学のないまちにも「住みながら学ぶ」拠点を置く。新しく建てるのではなく、<b>温泉宿、市庁舎、空き店舗、廃校、古民家 ― すでにある場所</b>を生息地に変えます。地図のピンか、右のカードを選んでください。</p>
+
+      <div class="sat-layout">
+        <div class="sat-map" id="satMap">
+          <svg id="satSvg" viewBox="0 0 900 1005" role="group" aria-label="岡山県27市町村のサテライトキャンパス候補の地図"></svg>
+          <div class="sat-legend">
+            <span><i style="background:#e6c25a"></i>先行（実在）</span>
+            <span><i style="background:#26e0c8"></i>第1期 2027–28</span>
+            <span><i style="background:#4f8fd6"></i>第2期 2029–32</span>
+            <span><i style="background:#3a5570;border:1px solid #6c8aa3"></i>第3期 2033–36</span>
+            <span><i style="background:transparent;border:2px solid #ff6b8b"></i>重点候補</span>
+          </div>
+        </div>
+        <div>
+          <div class="chips" id="phaseChips" role="group" aria-label="開設時期で絞り込む">
+            <button class="chip" data-p="all" aria-pressed="true">すべて（27）</button>
+            <button class="chip" data-p="star" aria-pressed="false">重点候補</button>
+            <button class="chip" data-p="1" aria-pressed="false">第1期</button>
+            <button class="chip" data-p="2" aria-pressed="false">第2期</button>
+            <button class="chip" data-p="3" aria-pressed="false">第3期</button>
+          </div>
+          <div class="sat-detail" id="satDetail" aria-live="polite"></div>
+          <div class="sat-list" id="satList"></div>
+        </div>
+      </div>
+      <p class="sim-note">※ サテライトの施設・開設時期・テーマは<b>すべて検討用のダミー</b>です。真庭（岡山大学真庭サテライトキャンパス、2025年9月運用開始）のみ実在の先行事例。施設名を挙げた候補も、施設・自治体とは未調整です。</p>
+    </div>
+  </section>
+
+  <!-- ===== 共生のルール ===== -->
+  <section class="ura-sec" id="rules">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">Rules of Symbiosis</p>
+      <h2>生態系を拡張しつづける、5つの手入れ。</h2>
+      <p class="lead">放っておけば、学生は「同じ大学・同じ学部・県南の都市」に固まります（単一栽培）。OLIVEの仕事は、それを意図的にほどき続けることです。</p>
+      <div class="rules">
+        <div class="rule"><div class="no">01</div><h3>混ぜて送る</h3><p>同じ大学・同じ学部だけでチームを組まない。看護と工学、留学生と高校生を、最初から同じ宿に。</p></div>
+        <div class="rule"><div class="no">02</div><h3>通わず、住む</h3><p>日帰りの視察ではなく、数週間〜数か月の滞在。関係は、夜と週末にできる。</p></div>
+        <div class="rule"><div class="no">03</div><h3>渡り歩く</h3><p>ひとつの地域に閉じない。新見で学んだ学生が玉野へ。運ぶのは、知恵と人のつながり。</p></div>
+        <div class="rule"><div class="no">04</div><h3>攪乱を歓迎する</h3><p>失敗していいプロジェクトを、毎年いくつも。小さな攪乱が、多様性を保つ。</p></div>
+        <div class="rule"><div class="no">05</div><h3>実りを土に還す</h3><p>生まれた事業・収益・人を、次の学生の受け入れに還す。生態系は、循環で自走する。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ura-close">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">Ura-OLIVE</p>
+      <h2>表では「選ばれる岡山」。<br>裏では「<span class="ura-glow">抜けられない岡山</span>」。</h2>
+      <p>関係が網の目のように張りめぐらされ、どこにいても誰かとつながっていて、次に何が起きるか分からない。そんな地域は、出ていっても、また戻ってきたくなる。</p>
+      <div class="ura-btns" style="justify-content:center">
+        <a class="u-btn primary" href="#sim">もう一度ネットワークを見る</a>
+        <a class="u-btn" href="index.html">表のサイトへ戻る</a>
+      </div>
+    </div>
+    <p class="ura-disclaimer ura-wrap">本ページはOLIVE事務局の内部検討用コンセプトページです（検索エンジン非表示）。サテライトキャンパスの候補地・施設・開設時期・テーマ、シミュレーターの数値はすべてダミーまたは架空であり、関係機関の決定事項ではありません。「拡張生態系」は、人が生態系に積極的に関わることで自然状態を超える多様性と生産性をめざす考え方（協生農法などの実践から提唱された概念）を、地域づくりの比喩として借りたものです。</p>
+  </section>
+
+</main>
+<footer>
+  <span>© 2026 おかやま地域未来共創プラットフォーム（OLIVE）</span>
+  <span class="fnav"><a href="index.html">表のサイト（ホーム）</a> <a href="pbl.html">学びのフィールド</a> <a href="about.html">OLIVEとは</a></span>
+  <span class="f-note">裏OLIVE ― 内部検討用。掲載内容は構想段階のダミーを含みます。</span>
+</footer>
+<button class="back-to-top" id="backToTop" aria-label="ページ上部へ戻る">↑</button>
+<script src="okayama-map.js"></script>
+<script src="ura-data.js"></script>
+<script src="ura.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
