@@ -336,6 +336,93 @@ body.ura footer{ background:#02070c !important; }
 .pl-rk i{ display:block; height:6px; border-radius:3px; background:var(--u-glow); opacity:.7; }
 .pl-rk b{ text-align:right; color:var(--u-ink); }
 @media (max-width:860px){ .pl-layout{ grid-template-columns:1fr; } .pl-map{ position:relative; top:0; } .pl-rank{ grid-template-columns:repeat(2,minmax(0,1fr)); } .pl-list{ max-height:none; } }
+
+/* ===== OLIVEとつながる活動 ===== */
+.lk-top{ display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; margin:26px 0 12px; }
+.lk-seg{ display:inline-flex; border:1px solid var(--u-line2); border-radius:999px; padding:4px; background:rgba(255,255,255,.03); }
+.lk-seg button{ all:unset; cursor:pointer; padding:9px 18px; border-radius:999px; font-size:.86rem; font-weight:700; color:var(--u-soft); }
+.lk-seg button[aria-pressed="true"]{ background:var(--u-glow); color:#03121c; box-shadow:0 8px 24px -10px var(--u-glow); }
+.lk-seg button:focus-visible{ outline:2px solid var(--u-glow); }
+.lk-legend{ display:flex; flex-wrap:wrap; gap:14px; font-size:.76rem; color:var(--u-soft); }
+.lk-legend i{ display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--u-glow); }
+.lk-legend i.ring{ background:transparent; border:2px solid var(--u-glow); }
+#lkTargets{ margin-bottom:14px; }
+#lkTargets .chip{ padding:6px 12px; font-size:.76rem; }
+.lk-layout{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:20px; align-items:start; }
+.lk-stage{ position:relative; border:1px solid var(--u-line2); border-radius:22px; background:radial-gradient(circle at 50% 50%, #0b2438 0%, #040d16 75%); overflow:hidden; }
+.lk-stage svg{ width:100%; height:auto; display:block; }
+.lk-stage .lk-cap{ font-size:.76rem; color:var(--u-dim); padding:0 18px 14px; margin:0; }
+.lk-e{ stroke:rgba(150,210,255,.16); stroke-width:1; transition:opacity .3s, stroke-width .3s; }
+.lk-e.core{ stroke:rgba(255,255,255,.22); stroke-width:1.6; stroke-dasharray:3 5; }
+.lk-e.theme{ opacity:.32; }
+.lk-e.rel{ stroke:#bff7ee; opacity:.32; stroke-dasharray:2 4; }
+.lk-e.rel.partner{ stroke:#e6c25a; stroke-dasharray:none; opacity:.4; }
+.lk-e.hide{ opacity:0 !important; }
+.lk-e.hot{ opacity:.95; stroke-width:2; }
+svg.focus .lk-e.dim{ opacity:.05; }
+.lk-flow .dot{ pointer-events:none; filter:drop-shadow(0 0 4px currentColor); }
+.lk-center .aura{ fill:rgba(38,224,200,.08); stroke:rgba(38,224,200,.35); stroke-width:1; animation:lkPulse 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.lk-center .core{ fill:#0c3a3a; stroke:var(--u-glow); stroke-width:2.5; }
+.lk-center .ct{ font-family:var(--serif); font-weight:800; font-size:17px; fill:#fff; letter-spacing:.06em; }
+@keyframes lkPulse{ 0%,100%{ transform:scale(.92); opacity:.6; } 50%{ transform:scale(1.08); opacity:1; } }
+.lk-hub{ cursor:pointer; transition:opacity .3s; outline:none; }
+.lk-hub .halo{ opacity:.13; }
+.lk-hub .core{ stroke-width:2.5; }
+.lk-hub .cnt{ font-family:var(--sans); font-weight:900; font-size:15px; }
+.lk-hub .hl{ font-family:var(--sans); font-weight:700; font-size:14px; fill:#e8f3fb; paint-order:stroke; stroke:#040d16; stroke-width:4px; }
+.lk-hub:hover .halo, .lk-hub.on .halo{ opacity:.35; }
+.lk-hub.on .core{ stroke-width:4; }
+.lk-hub.dim{ opacity:.25; }
+svg.proj .lk-hub .hl{ font-size:12.5px; }
+.lk-node{ cursor:pointer; transition:opacity .3s; outline:none; }
+.lk-node .rim{ fill:none; stroke:#040d16; stroke-width:1.6; }
+.lk-node .sel{ fill:none; stroke:#fff; stroke-width:2; opacity:0; }
+.lk-node:hover .sel, .lk-node:focus-visible .sel{ opacity:.5; }
+.lk-node.on .sel{ opacity:1; animation:lkPulse 1.8s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.lk-node.dim{ opacity:.16; }
+.nl{ font-family:var(--sans); font-size:11.5px; fill:#cfe3f2; font-weight:700; paint-order:stroke; stroke:#040d16; stroke-width:3.5px; pointer-events:none; opacity:0; transition:opacity .3s; }
+.nl.show{ opacity:1; }
+svg.proj .nl.key{ opacity:.85; }
+svg.proj .nl.dim{ opacity:.08; }
+.lk-detail{ border:1px solid rgba(38,224,200,.5); border-radius:20px; padding:20px 22px; background:linear-gradient(160deg,rgba(38,224,200,.08),rgba(12,32,50,.85) 50%); box-shadow:0 0 60px -36px rgba(38,224,200,.9); min-height:200px; }
+.lk-kind{ font-size:.72rem; letter-spacing:.14em; font-weight:700; color:var(--u-glow); }
+.lk-kind.base{ color:var(--u-soft); }
+.lk-kind.theme{ color:var(--c); }
+.lk-detail h3{ font-family:var(--serif); font-size:1.3rem; line-height:1.5; margin:6px 0 2px; }
+.lk-detail h3 small{ font-family:var(--sans); font-size:.85rem; color:var(--u-soft); margin-left:6px; }
+.lk-detail .who{ font-size:.84rem; color:var(--u-soft); margin:0 0 10px; }
+.lk-ths{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.lk-th{ all:unset; cursor:pointer; font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid var(--c); color:var(--c); }
+.lk-th:hover{ background:color-mix(in srgb, var(--c) 18%, transparent); }
+.lk-body{ display:grid; grid-template-columns:110px 1fr; gap:14px; align-items:start; }
+.lk-mini svg{ width:100%; height:auto; display:block; }
+.lk-mini path{ fill:#0e2a40; stroke:#2b5677; stroke-width:3; }
+.lk-mini path.on{ fill:var(--u-glow); stroke:#fff; }
+.lk-mini .cap{ font-size:.66rem; color:var(--u-dim); text-align:center; margin-top:4px; line-height:1.4; }
+.lk-detail .what{ font-size:.88rem; line-height:1.9; color:var(--u-ink); margin:0 0 10px; }
+.lk-detail dl{ display:grid; grid-template-columns:6.2em 1fr; gap:4px 10px; margin:0 0 6px; font-size:.8rem; }
+.lk-detail dt{ color:var(--u-dim); } .lk-detail dd{ margin:0; color:var(--u-soft); line-height:1.7; }
+.lk-detail .sub{ font-size:.72rem; letter-spacing:.12em; color:var(--u-dim); font-weight:700; margin:14px 0 6px; }
+.lk-rels{ display:flex; flex-direction:column; gap:5px; }
+.lk-rel{ all:unset; cursor:pointer; font-size:.8rem; color:var(--u-ink); padding:6px 10px; border-radius:10px; border:1px solid var(--u-line); line-height:1.5; }
+.lk-rel:hover{ border-color:var(--u-glow); background:rgba(38,224,200,.06); }
+.lk-rel small{ color:var(--u-dim); margin-left:4px; }
+.lk-rel i{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--c); vertical-align:0; }
+.lk-rel i.base{ background:transparent; border:2px solid var(--c); }
+.lk-list{ margin-top:22px; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px 18px; }
+.lk-grp h4{ font-size:.86rem; margin:0 0 8px; color:var(--u-ink); display:flex; align-items:center; gap:8px; }
+.lk-grp h4 i{ width:10px; height:10px; border-radius:50%; background:var(--c); }
+.lk-grp h4 i.ring{ background:transparent; border:2px solid var(--c); }
+.lk-grp h4 small{ font-weight:500; color:var(--u-dim); font-size:.72rem; }
+.lk-card{ all:unset; box-sizing:border-box; cursor:pointer; display:block; width:100%; border:1px solid var(--u-line); border-radius:12px; padding:9px 12px; margin-bottom:6px; background:rgba(255,255,255,.025); transition:border-color .18s, background .18s; }
+.lk-card:hover, .lk-card.on{ border-color:var(--u-glow); background:rgba(38,224,200,.07); }
+.lk-card:focus-visible{ outline:2px solid var(--u-glow); }
+.lk-card.base{ border-style:dashed; }
+.lk-card .d{ display:flex; gap:3px; margin-bottom:3px; } .lk-card .d i{ width:8px; height:8px; border-radius:50%; }
+.lk-card .n{ display:block; font-size:.84rem; font-weight:700; line-height:1.5; color:var(--u-ink); }
+.lk-card .w{ display:block; font-size:.7rem; color:var(--u-dim); margin-top:2px; line-height:1.5; }
+@media (max-width:960px){ .lk-layout{ grid-template-columns:1fr; } }
+@media (max-width:560px){ .lk-body{ grid-template-columns:80px 1fr; } .lk-seg button{ padding:8px 12px; } }
 </style>
 </head>
 <body class="ura">
@@ -358,6 +445,7 @@ body.ura footer{ background:#02070c !important; }
       <a href="#fruits">二つの実り</a>
       <a href="#sim">シミュレーター</a>
       <a href="#sat">27のサテライト</a>
+      <a href="#links">つながる活動</a>
       <a href="#places">県内の活動場所</a>
       <a href="#rules">共生のルール</a>
       <a href="#main">ページの先頭へ</a>
@@ -676,6 +764,33 @@ body.ura footer{ background:#02070c !important; }
   </section>
 
 
+
+  <!-- ===== OLIVEとつながる活動 ===== -->
+  <section class="ura-sec" id="links">
+    <div class="ura-wrap">
+      <p class="ura-eyebrow">Living Network</p>
+      <h2>OLIVEは、もう動きはじめている。</h2>
+      <p class="lead">令和8年度に外へお願いした仕事と、岡山大学がこれまで積み上げてきた取組を、一枚のネットワークにしました。<b id="lkCount"></b>が、9つのテーマでつながっています。<b>テーマ別</b>では、どのテーマに何が集まっているか。<b>プロジェクト別</b>では、活動どうしがどうつながり、成果を受け渡しているかが見えます。点を選ぶと中身が出ます。</p>
+      <div class="lk-top">
+        <div class="lk-seg" id="lkView" role="group" aria-label="見せ方を切り替える">
+          <button type="button" data-v="theme" aria-pressed="true">テーマ別</button>
+          <button type="button" data-v="proj" aria-pressed="false">プロジェクト別</button>
+        </div>
+        <div class="lk-legend"><span><i></i>委託・請負（色はテーマ。複数テーマは色を分割）</span><span><i class="ring"></i>学内・既存の取組／連携先</span><span><i style="background:#e6c25a;border-radius:2px;height:3px;width:16px;vertical-align:3px"></i>同じ相手先</span></div>
+      </div>
+      <div class="chips" id="lkTargets" role="group" aria-label="関わる人で絞り込む"></div>
+      <div class="lk-layout">
+        <div class="lk-stage" id="lkStage">
+          <svg id="lkSvg" viewBox="0 0 1000 720" role="img" aria-label="OLIVEを中心に、9つのテーマと42の活動がつながり、光の粒が行き来するネットワーク図"></svg>
+          <p class="lk-cap" id="lkCap"></p>
+        </div>
+        <div class="lk-detail" id="lkDetail" aria-live="polite"></div>
+      </div>
+      <div class="lk-list" id="lkList"></div>
+      <p class="sim-note">※ 外注フォルダ（10_外注契約）の仕様書・見積書と、構想資料（令和8年12月版）をもとに作成。金額は載せていません。テーマの振り分けと活動どうしのつながりは、内容から読み取った整理案です。仕様書案・提案段階のもの（久米南町ダイジェスト動画、TIMEWELL）も含みます。</p>
+    </div>
+  </section>
+
   <!-- ===== 県内の活動場所 ===== -->
   <section class="ura-sec" id="places">
     <div class="ura-wrap">
@@ -748,6 +863,8 @@ body.ura footer{ background:#02070c !important; }
 <script src="ura-futures.js"></script>
 <script src="ura-places-data.js"></script>
 <script src="ura-places.js"></script>
+<script src="ura-links-data.js"></script>
+<script src="ura-links.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
